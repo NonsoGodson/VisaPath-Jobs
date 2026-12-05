@@ -1,0 +1,14 @@
+{
+  "methods": ["google", "email"],
+  "headline": "Welcome to VisaPath Jobs",
+  "subtitle": "Sign in to save jobs, apply and track your next move.",
+  "style": {
+    "mode": "light",
+    "accentColor": "#1764a5",
+    "backgroundColor": "#f3f7fa",
+    "panelColor": "#ffffff",
+    "textColor": "#172a40",
+    "fontFamily": "DM Sans, sans-serif",
+    "borderRadius": 12
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "daily-maintenance",
+    "cron": "0 3 * * *",
+    "handler": "dailyMaintenanceHandler",
+    "timezone": "Africa/Lagos"
+  },
+  {
+    "name": "alert-dispatch",
+    "cron": "*/5 * * * *",
+    "handler": "dispatchJobAlerts",
+    "timezone": "Africa/Lagos"
+  },
+  {
+    "name": "weekly-alert-digest",
+    "cron": "0 9 * * 1",
+    "handler": "dispatchJobAlerts",
+    "timezone": "Africa/Lagos"
+  }
+]

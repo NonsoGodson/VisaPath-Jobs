@@ -1,0 +1,38 @@
+import { useEffect, useState } from 'react';
+import { api } from '@appdeploy/client';
+import { FileText, Star, Zap, Globe2, Layers, Package, Megaphone } from 'lucide-react';
+import './EmployerBilling.css';
+
+type Props={user:{userId:string;email?:string;name?:string}|null;credits:any[];remainingCredits:number;onNotice:(message:string)=>void;onRefresh:()=>Promise<void>};
+const money=(amount:number,currency:string)=>new Intl.NumberFormat(currency==='NGN'?'en-NG':'en-US',{style:'currency',currency,maximumFractionDigits:2}).format(amount);
+const DEFAULT_PACKAGES=[{id:'standard',name:'Standard post',ngn:10000,usd:29,duration:'30 days',includes:'Listing and applicant dashboard'},{id:'featured',name:'Featured post',ngn:25000,usd:79,duration:'30 days',includes:'Category priority, highlight and social/Telegram push'},{id:'urgent',name:'Urgent post',ngn:15000,usd:49,duration:'14 days',includes:'Urgent tag and priority alert'},{id:'visa',name:'Visa-sponsored post',ngn:30000,usd:99,duration:'30 days',includes:'Visa Hub placement and Premium alert push'},{id:'bundle5',name:'Bundle · 5 posts',ngn:40000,usd:115,duration:'90 days',includes:'Any listing type · 20% bundle saving'},{id:'bundle20',name:'Bundle · 20 posts',ngn:140000,usd:400,duration:'12 months',includes:'Any listing type · 30% bundle saving and priority support'},{id:'sponsored',name:'Sponsored placement',ngn:50000,usd:149,duration:'14 days',includes:'Top-of-search placement'}];
+const packageIcon=(id:string)=>id==='featured'?Star:id==='urgent'?Zap:id==='visa'?Globe2:id.startsWith('bundle')?Layers:id==='sponsored'?Megaphone:FileText;
+export function EmployerBilling({user,credits,remainingCredits,onNotice,onRefresh}:Props){
+ const [packages,setPackages]=useState<any[]>([]);
+ const [payments,setPayments]=useState<any[]>([]);
+ const [currency,setCurrency]=useState('NGN');
+ const [busy,setBusy]=useState(false);
+ const [error,setError]=useState('');
+ const [loading,setLoading]=useState(true);
+ const [verifying,setVerifying]=useState('');
+ const [transactionIds,setTransactionIds]=useState<Record<string,string>>({
+  vp_flw_employer_adb5ea4a5819_1796295803354:'5174502287281796295811099',
+  vp_flw_employer_adb5ea4a5819_1796296316024:'9294392572691796296327203',
+  vp_flw_employer_adb5ea4a5819_1796296769209:'4386372590421796296778330'
+ });
+ const refresh=async()=>{setLoading(true);setError('');try{const [p,h]=await Promise.all([api.get('/api/pricing'),api.get('/api/flutterwave/employer/payments')]);const configured=p.data.config?.employers;setPackages(Array.isArray(configured)&&configured.length?configured:DEFAULT_PACKAGES);setPayments(h.data.payments||[]);}catch(e){setError((e as any)?.response?.data?.error||(e instanceof Error?e.message:'Unable to load billing details.'));}finally{setLoading(false);}};
+ useEffect(()=>{void refresh();},[user?.userId]);
+ const purchase=async(packageId:string)=>{setBusy(true);setError('');try{const r=await api.post('/api/flutterwave/employer/checkout',{packageId,currency});if(!r.data?.checkoutUrl)throw new Error('The payment provider did not return a checkout link.');window.location.assign(r.data.checkoutUrl);}catch(e){setError((e as any)?.response?.data?.error||(e instanceof Error?e.message:'Unable to start checkout.'));setBusy(false);}};
+ const verifyPayment=async(reference:string)=>{const transactionId=String(transactionIds[reference]||'').trim();if(!transactionId){setError('Enter the numeric Flutterwave transaction ID shown on this receipt.');return;}setVerifying(reference);setError('');try{const result=await api.post('/api/flutterwave/employer/verify-reference',{reference,transactionId});if(!result.data?.verified){setError(result.data?.message||'Flutterwave has not confirmed this payment yet.');return;}await onRefresh();await refresh();onNotice('Flutterwave payment verified. Your employer posting credits have been updated.');}catch(e){setError((e as any)?.response?.data?.error||(e instanceof Error?e.message:'Unable to verify this payment.'));}finally{setVerifying('');}};
+ return <section className="employer-billing">
+  <header className="eb-head"><div><span className="eb-kicker">EMPLOYER ACCOUNT / PAYMENTS</span><h2>Billing & posting credits</h2><p>Purchase listing packages and track payments confirmed by Flutterwave.</p></div><button className="eb-refresh" onClick={()=>void refresh()} disabled={loading}>Refresh records</button></header>
+  {error&&<div className="eb-error" role="alert">{error}</div>}
+  <div className="eb-summary"><article><span>Available posting credits</span><strong>{remainingCredits}</strong></article><article><span>Purchased packages</span><strong>{credits.length}</strong></article><article><span>Recorded payments</span><strong>{payments.length}</strong></article></div>
+  <section className="eb-section"><div className="eb-section-head"><div><h3>Choose a posting package</h3><p>Package benefits become available only after server-side transaction verification.</p></div><select value={currency} onChange={e=>setCurrency(e.target.value)} aria-label="Payment currency"><option value="NGN">NGN · Nigerian naira</option><option value="USD">USD · US dollar</option></select></div>
+   {loading?<p className="eb-muted">Loading packages…</p>:packages.length===0?<p className="eb-muted">No posting packages are configured yet. Please contact the platform administrator.</p>:<div className="eb-plans">{packages.map(p=>{const amount=Number((currency==='NGN'?p.ngn:p.usd)||0);const Icon=packageIcon(p.id);return <article className="eb-plan" key={p.id}><span className="eb-plan-icon"><Icon size={22}/></span><span className="eb-plan-name">{p.name}</span><strong>{amount>0?money(amount,currency):'Unavailable'}</strong><p>{p.duration}</p><small>{p.includes}</small><button disabled={busy||amount<=0} onClick={()=>void purchase(p.id)}>{busy?'Opening checkout…':'Continue to secure checkout'}</button></article>;})}</div>}
+  </section>
+  <section className="eb-section"><h3>Your purchased credits</h3>{credits.length?<div className="eb-list">{credits.map((c:any)=><article key={c.id}><div><b>{c.packageName||c.packageId}</b><small>Purchased {c.createdAt?new Date(c.createdAt).toLocaleDateString():'Date unavailable'}</small></div><strong>{c.remainingCredits} / {c.credits} credits</strong></article>)}</div>:<p className="eb-muted">No posting credits have been purchased yet.</p>}</section>
+  <section className="eb-section"><h3>Payment history</h3>{payments.length?<div className="eb-list">{payments.map((p:any)=><article key={p.id}><div><b>{p.packageName||'Employer listing package'}</b><small>{p.reference}</small><small>{p.paidAt?new Date(p.paidAt).toLocaleString():'Payment pending or date unavailable'}</small></div><div><span className={'eb-status '+(p.status==='success'?'is-paid':'')}>{money(Number(p.amount||0),p.currency||'NGN')} · {p.status}</span>{(p.status!=='success'||p.benefitStatus!=='activated')&&<><input aria-label={'Flutterwave transaction ID for '+(p.packageName||'payment')} className="eb-refresh" inputMode="numeric" placeholder="Flutterwave transaction ID" value={transactionIds[p.reference]||''} onChange={e=>setTransactionIds(current=>({...current,[p.reference]:e.target.value}))}/><button className="eb-refresh" disabled={Boolean(verifying)} onClick={()=>void verifyPayment(p.reference)}>{verifying===p.reference?'Verifying…':'Verify payment & credit'}</button></>}</div></article>)}</div>:<p className="eb-muted">No employer payment records yet. Completed payments appear here after provider verification.</p>}</section>
+  <p className="eb-footnote">Never share card details or banking passwords with VisaPath Jobs. Checkout is handled securely by Flutterwave.</p>
+ </section>;
+}

@@ -1,0 +1,45 @@
+/* Generated using AppDeploy UI skill */
+.pa-page { padding-top:42px; padding-bottom:76px; }
+.pa-hero { padding:42px; border-radius:22px; color:#fff; background:radial-gradient(circle at 88% 10%,rgba(81,197,151,.25),transparent 32%),linear-gradient(115deg,#0d2943,#14536a); }
+.pa-hero h1 { max-width:780px; margin:14px 0; font:800 clamp(34px,4.4vw,54px)/1.08 Manrope,sans-serif; letter-spacing:-2px; }
+.pa-hero p { max-width:680px; color:#d2e1e9; line-height:1.7; }
+.pa-hero-stats,.pa-perks { display:flex; flex-wrap:wrap; gap:18px; margin-top:24px; }
+.pa-hero-stats span,.pa-perks span { display:flex; align-items:center; gap:8px; color:#d9f0e8; font-size:13px; }
+.pa-hero-stats svg,.pa-perks svg { width:17px; }
+.pa-layout { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:24px 0; align-items:start; }
+.pa-panel { background:#fff; border:1px solid #e0e8ed; border-radius:18px; padding:26px; box-shadow:0 12px 34px rgba(19,48,70,.05); }
+.pa-panel-title { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:20px; }
+.pa-panel-title h2,.pa-premium h2 { margin:7px 0; font-size:24px; letter-spacing:-.7px; }
+.pa-panel-title p,.pa-premium p { color:#718393; font-size:13px; line-height:1.6; }
+.pa-panel-title>svg { color:#247e72; width:24px; }
+.pa-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.pa-form label,.pa-checkout label { display:flex; flex-direction:column; gap:7px; font-size:12px; font-weight:700; color:#34516a; }
+.pa-form input,.pa-form select,.pa-checkout input,.pa-checkout select { width:100%; min-width:0; border:1px solid #dce5eb; border-radius:9px; padding:12px; color:#19344b; background:#fbfdfe; font:inherit; }
+.pa-form .pa-check { flex-direction:row; align-items:center; gap:9px; font-weight:600; }
+.pa-form .pa-check input { width:16px; height:16px; }
+.pa-form button { grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; }
+.pa-consent { grid-column:1/-1; margin:0; font-size:11px; color:#6b8191; }
+.pa-alert { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid #edf1f4; }
+.pa-alert-icon { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#16735c; background:#e9f7f0; }
+.pa-alert-icon svg { width:18px; }
+.pa-alert-copy { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
+.pa-alert-copy b { font-size:13px; color:#1a354b; }
+.pa-alert-copy small,.pa-alert-copy span { color:#718393; font-size:11px; }
+.pa-icon-btn { border:0; background:#f0f5f7; color:#3c6075; border-radius:8px; padding:8px; display:grid; place-items:center; }
+.pa-icon-btn svg { width:15px; height:15px; }
+.pa-icon-btn.danger { color:#b34b4b; }
+.pa-empty { text-align:center; padding:34px 12px; color:#8093a1; }
+.pa-note { display:flex; gap:10px; padding:14px; margin-top:18px; border-radius:10px; background:#f2f8f6; color:#527568; font-size:11px; line-height:1.6; }
+.pa-note svg { flex:0 0 18px; }
+.pa-error { padding:12px 15px; border-radius:10px; background:#fff1ef; color:#a33e34; margin:18px 0; font-size:13px; }
+.pa-premium { display:grid; grid-template-columns:1fr minmax(260px,.65fr); gap:30px; color:#fff; background:linear-gradient(120deg,#0e2e4a,#145c68); border:0; padding:32px; }
+.pa-premium p { color:#d1e1e8; max-width:560px; }
+.pa-checkout { background:#fff; color:#17364e; padding:22px; border-radius:14px; display:flex; flex-direction:column; gap:13px; }
+.pa-price { font-size:28px; font-weight:800; }
+.pa-price small { font-size:12px; font-weight:500; color:#718393; }
+.pa-billing { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; padding:4px; border-radius:9px; background:#eff4f6; }
+.pa-billing button { border:0; background:transparent; padding:9px 4px; border-radius:7px; color:#536d7f; font-size:10px; text-transform:capitalize; }
+.pa-billing button.selected { background:#fff; color:#1764a5; box-shadow:0 2px 8px #17364e16; font-weight:800; }
+.pa-upgrade { display:flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:9px; background:#1764a5; color:#fff; padding:14px; font-weight:800; }
+.pa-checkout>small { color:#738797; font-size:10px; line-height:1.5; }
+@media(max-width:800px){.pa-layout,.pa-premium{grid-template-columns:1fr}.pa-hero{padding:28px 22px}.pa-panel{padding:20px}.pa-form{grid-template-columns:1fr}.pa-form button,.pa-consent{grid-column:auto}.pa-perks{gap:12px;flex-direction:column}}

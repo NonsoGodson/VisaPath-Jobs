@@ -1,0 +1,289 @@
+[
+  {
+    "name": "Admin configures monetization and SEO content",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "admin-only AdSense publisher and ads.txt settings",
+      "GA4 and Search Console configuration",
+      "15 editable programmatic landing pages",
+      "10 seeded blog posts and 5 legal pages",
+      "affiliate widgets and click tracking"
+    ],
+    "description": "Verifies an administrator can configure ad identity, edit SEO metadata and inspect seeded monetization content.",
+    "steps": [
+      "Sign in as an administrator",
+      "Open the Monetization & SEO admin area",
+      "Save a Publisher ID, ads.txt and analytics settings",
+      "Edit a country/category landing page and save",
+      "Review affiliate widgets and traffic metrics"
+    ],
+    "expected": "The saved settings and landing-page metadata persist, seeded content is present and affiliate clicks are recorded."
+  },
+  {
+    "name": "Employer selects the matching paid job promotion",
+    "viewport": "mobile",
+    "covers": [
+      "employer listing type selection",
+      "matching standard sponsored and visa-sponsored credit deduction",
+      "bundle credits eligible for all listing types",
+      "visa sponsor verification guardrail",
+      "employer profile edits revoke previous verification pending fresh review",
+      "production vacancy feeds exclude fictitious demonstration records",
+      "active sponsored jobs are prioritised in public search",
+      "Sponsored and Visa-sponsored labels are visible on public job cards and Visa Hub"
+    ],
+    "description": "Verifies an approved employer can choose a listing type, that only the matching credit is consumed, and the approved job receives its intended public placement.",
+    "steps": [
+      "Sign in as an approved employer with Standard, Sponsored placement and Visa-sponsored credits",
+      "Open Employer Centre and choose Post a job",
+      "Select Sponsored placement and submit a complete job",
+      "Confirm only one Sponsored placement or eligible bundle credit is deducted",
+      "Approve the job as an administrator and open the public job board",
+      "Repeat with Visa-sponsored post using a verified sponsor profile and a visa-enabled job",
+      "Edit the approved employer company name or sponsor details and confirm status returns to pending with both verification flags disabled"
+    ],
+    "expected": "The selected matching credit is consumed once; while promotion is active, sponsored jobs rank ahead of standard jobs and show a Sponsored label, while verified visa-sponsored jobs show a Visa-sponsored label and rank first in Visa Hub for up to 30 days. Expired promotions no longer receive paid placement or labels."
+  },
+  {
+    "name": "Visitor consent controls advertising and analytics",
+    "viewport": "mobile",
+    "covers": [
+      "GDPR/NDPR consent banner",
+      "optional advertising and analytics consent",
+      "ads hidden before consent",
+      "consent preference persistence",
+      "Premium and account page ad suppression"
+    ],
+    "description": "Verifies a visitor can reject optional cookies on mobile and that advertising scripts are not loaded without advertising consent.",
+    "steps": [
+      "Open VisaPath in a fresh browser session",
+      "Choose Reject optional on the privacy banner",
+      "Navigate to job listings and account pages",
+      "Reload the site"
+    ],
+    "expected": "The banner closes, the choice persists and optional advertising/analytics scripts remain unloaded."
+  },
+  {
+    "name": "SEO discovery endpoints expose sitemap, robots and ads.txt",
+    "viewport": "desktop",
+    "covers": [
+      "dynamic XML sitemap",
+      "robots.txt sitemap reference",
+      "admin-managed ads.txt response",
+      "public SEO landing pages and blog content"
+    ],
+    "description": "Verifies the technical SEO endpoints return crawlable discovery files and public content inventories.",
+    "steps": [
+      "Open /sitemap.xml",
+      "Open /robots.txt",
+      "Open /ads.txt",
+      "Open the public landing page and blog APIs"
+    ],
+    "expected": "The sitemap contains the home, approved jobs, seeded landing pages and blog URLs; robots.txt references the sitemap; ads.txt reflects configured admin content."
+  },
+  {
+    "name": "Affiliate click tracking records sponsored referral activity",
+    "viewport": "mobile",
+    "covers": [
+      "affiliate blocks labelled Sponsored",
+      "affiliate redirect target",
+      "affiliate click event logging"
+    ],
+    "description": "Verifies a visitor can use a clearly labelled partner resource and the click is recorded before redirect.",
+    "steps": [
+      "Open Career resources",
+      "Find a Sponsored partner widget",
+      "Select Explore service"
+    ],
+    "expected": "The partner destination opens and a click event is added to the affiliate analytics."
+  },
+  {
+    "name": "Admin tracks the 90-day launch plan and KPI scorecard",
+    "viewport": "desktop",
+    "covers": [
+      "admin-only launch planner navigation",
+      "four-phase 90-day checklist",
+      "task completion progress persists locally",
+      "traffic channel and employer acquisition playbook",
+      "editable KPI actuals and notes",
+      "exportable launch plan"
+    ],
+    "description": "Verifies an administrator can work through the launch phases, record actual KPIs and export the operating plan.",
+    "steps": [
+      "Sign in as an administrator and open the 90-day Launch Plan",
+      "Mark a pre-launch action complete and switch to the soft-launch phase",
+      "Enter monthly visitors and weekly review notes in the KPI tracker",
+      "Export the plan and reload the page"
+    ],
+    "expected": "The phase progress and entered KPI values remain available in the same browser, and a text launch-plan export downloads."
+  },
+  {
+    "name": "Public pricing, admin pricing controls and revenue scenarios",
+    "viewport": "desktop",
+    "covers": [
+      "public Nigeria/Africa and international Premium pricing",
+      "monthly quarterly yearly billing toggle",
+      "employer listing prices and add-on pricing",
+      "EARLY40 launch offer and 7-day trial disclosure",
+      "editable revenue sensitivity scenarios",
+      "admin-only centrally persisted price settings",
+      "Premium checkout uses configured amount and coupon limit",
+      "Flutterwave is the only payment gateway for Premium and employer purchases"
+    ],
+    "description": "Verifies pricing is visible to visitors, administrators can update central price settings, and checkout records the configured price without granting access before verified payment.",
+    "steps": [
+      "Open the Pricing page as a visitor and switch between NGN and USD",
+      "Compare monthly, quarterly and yearly Premium prices and review employer listing tiers",
+      "Sign in as an administrator and open Pricing Strategy controls",
+      "Change the Africa monthly price and save the pricing settings",
+      "Reload the public Pricing page and confirm the updated amount",
+      "Sign in as a seeker and request a Premium checkout using EARLY40",
+      "Confirm the checkout flow identifies Flutterwave as the sole payment provider"
+    ],
+    "expected": "Public pricing reflects the saved central configuration; the revenue scenarios recalculate when assumptions change; checkout stores the selected currency, configured base amount and eligible discount as pending, and does not grant Premium access before provider webhooks."
+  },
+  {
+    "name": "Admin plans and tracks the 30-day editorial calendar",
+    "viewport": "mobile",
+    "covers": [
+      "30-day day-by-day content calendar",
+      "daily verified job, Job of the Day and employer outreach checklist",
+      "12 weekly SEO blog topics including supplied first three blog drafts",
+      "16 short-video topics, 8 LinkedIn posts and 4 email digests",
+      "asset status tracking and browser persistence",
+      "SEO brief, repurposing rules and calendar export"
+    ],
+    "description": "Verifies an administrator can track daily publishing and update editorial asset statuses on a mobile viewport.",
+    "steps": [
+      "Sign in as an administrator and open the 90-day Launch Plan",
+      "Open the 30-day content calendar and select Day 1",
+      "Mark the daily job distribution checklist items and set the first blog asset to Drafting",
+      "Select Day 3 and confirm its scheduled blog/video assets",
+      "Export the calendar, reload the page and revisit Day 1"
+    ],
+    "expected": "The calendar shows the 30-day schedule, daily checklist state and updated asset status remain saved, and the calendar export is downloaded."
+  },
+  {
+    "name": "Admin generates a grounded SEO article from approved jobs",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "administrator-only AI content studio access",
+      "approved jobs as optional factual source records",
+      "server-side AI generation for SEO article drafts",
+      "generated draft saved to editorial library",
+      "vacancy and visa claim anti-fabrication guidance"
+    ],
+    "description": "Verifies an administrator can generate an editable SEO article using only approved job records and that the generated result is persisted as a draft.",
+    "steps": [
+      "Sign in with an administrator account",
+      "Open AI Content Studio",
+      "Choose SEO blog article and enter a topic",
+      "Select one or more approved jobs as source material",
+      "Generate the draft and open it in the editor",
+      "Refresh the draft library"
+    ],
+    "expected": "The AI returns a non-empty draft, saves it to the admin's editorial library, and the saved draft remains available after refresh. The draft is not automatically published."
+  },
+  {
+    "name": "Admin creates short video, social and email assets",
+    "viewport": "mobile",
+    "covers": [
+      "short-video script format",
+      "multi-platform social post pack",
+      "weekly email digest format",
+      "audience and brand voice brief fields",
+      "mobile responsive editor"
+    ],
+    "description": "Verifies the AI content studio supports short-form campaign formats on a mobile viewport.",
+    "steps": [
+      "Sign in as an administrator and open AI Content Studio",
+      "Generate a short-video script for a visa jobs roundup",
+      "Generate a social media pack for a selected job",
+      "Generate a weekly email digest"
+    ],
+    "expected": "Each format returns a saved editable draft with content structured for the selected channel format."
+  },
+  {
+    "name": "Signed-in user can inspect account email and platform role",
+    "viewport": "mobile",
+    "covers": [
+      "signed-in account email diagnostic",
+      "server-authoritative AppDeploy role lookup",
+      "admin access status without permission changes",
+      "diagnostic available to non-admin signed-in users"
+    ],
+    "description": "Verifies a signed-in user can inspect their own account identity and role while the diagnostic remains read-only and does not grant access.",
+    "steps": [
+      "Sign in to VisaPath Jobs",
+      "Open the seeker dashboard",
+      "Choose Account access check",
+      "Review the email, assigned role and admin access status"
+    ],
+    "expected": "The page displays only the current user's account details and server-assigned role; a user without an admin or owner role is told that admin access is not assigned, and no permissions are changed."
+  },
+  {
+    "name": "Admin edits and saves an AI-generated content draft",
+    "viewport": "desktop",
+    "covers": [
+      "saved draft library",
+      "draft title and content editing",
+      "server-side draft ownership check",
+      "draft persistence after reload"
+    ],
+    "description": "Verifies edits to an existing generated draft persist and that a user cannot edit another administrator's draft.",
+    "steps": [
+      "Open a saved draft from the editorial library",
+      "Edit its title and body text",
+      "Save changes and refresh the page",
+      "Reopen the same draft"
+    ],
+    "expected": "The edited title and content are stored and displayed again after reload; the API only permits the owning admin to update that draft."
+  },
+  {
+    "name": "Admin creates an employer test profile without weakening normal verification",
+    "viewport": "desktop",
+    "covers": [
+      "owner/admin-only test employer onboarding exception",
+      "test profile clearly labelled in verification queue",
+      "test profile never receives verified employer or sponsor badges",
+      "normal employer company-domain validation remains enforced"
+    ],
+    "description": "Verifies an owner or admin can create a clearly labelled test employer profile with a non-company sign-in email, while normal employer accounts remain subject to domain matching and test profiles cannot receive verification badges.",
+    "steps": [
+      "Sign in as the app owner or an administrator",
+      "Open the Employer portal and choose Company profile",
+      "Select Admin test profile and submit valid company details using a test email address",
+      "Open the admin verification queue and locate the test profile",
+      "Approve the test profile and inspect its verification status",
+      "Sign in as a normal employer and submit a company email whose domain differs from the sign-in email"
+    ],
+    "expected": "The admin test profile is created as pending and labelled TEST PROFILE; approval does not grant Verified Employer or visa-sponsor status; the normal employer submission is rejected for a domain mismatch."
+  },
+  {
+    "name": "Employer views applicant contact details and CV securely",
+    "viewport": "desktop",
+    "covers": [
+      "employer-only applicant list scoped to owned jobs",
+      "applicant email and mailto contact link",
+      "applicant CV stored privately and exposed through an expiring signed URL",
+      "CV view and download action in employer workspace",
+      "applicant status management remains available"
+    ],
+    "description": "Verifies a seeker can submit an application with their saved email and CV, and only the owning employer can view the candidate contact details and a working CV link.",
+    "setup": [
+      "Create an approved employer-owned job listing",
+      "Create a seeker profile with a verified email address and upload a PDF CV"
+    ],
+    "steps": [
+      "Sign in as the seeker and apply to the employer-owned job",
+      "Sign out and sign in as the owning employer",
+      "Open Applicants in the employer workspace",
+      "Inspect the applicant email and choose View / download CV",
+      "Change the applicant status to Shortlisted",
+      "Sign in as a different employer and open Applicants"
+    ],
+    "expected": "The owning employer sees the applicant's email and a signed CV link that opens the uploaded PDF; status changes persist. A different employer cannot see the application or its private CV link."
+  }
+]
