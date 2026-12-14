@@ -929,7 +929,6 @@ async function ownProfile(userId: string) {
   if (!profile) return { id: userId, userId, accountType: 'seeker', membership: 'free' };
   const expired = profile.premiumUntil && new Date(profile.premiumUntil).getTime() <= Date.now();
   return expired ? { ...profile, membership: 'free' } : profile;
-  }
 }
 export const handler = router({
   ...employerAdminRoutes,

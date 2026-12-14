@@ -17,8 +17,7 @@ async function profileFor(userId: string) {
   return p || { id: userId, userId, membership: 'free' };
 }
 function isPremium(profile: any) {
-  const active = !profile.premiumUntil || new Date(profile.premiumUntil).getTime() > Date.now();
-  return active && (profile.membership === 'premium' || profile.membership === 'premium_trial');
+  return profile.membership === 'premium' || profile.membership === 'premium_trial';
 }
 function needsPremium(job: any) {
   return Boolean(job.visa) || Number(job.salaryValue || 0) >= HIGH_SALARY_THRESHOLD;
