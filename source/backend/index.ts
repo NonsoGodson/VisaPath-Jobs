@@ -926,9 +926,10 @@ async function seed() {
 }
 async function ownProfile(userId: string) {
   const [profile] = await db.get<any>('profiles', [userId]);
-  return (
-    profile || { id: userId, userId, accountType: 'seeker', membership: 'free' }
-  );
+  if (!profile) return { id: userId, userId, accountType: 'seeker', membership: 'free' };
+  const expired = profile.premiumUntil && new Date(profile.premiumUntil).getTime() <= Date.now();
+  return expired ? { ...profile, membership: 'free' } : profile;
+  }
 }
 export const handler = router({
   ...employerAdminRoutes,
